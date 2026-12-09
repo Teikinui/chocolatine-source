@@ -4,10 +4,10 @@ on:
 jobs:
   infos serveur:
     runs-on: ubuntu-latest
-      steps:
-        - name: transfere des fichiers
-          uses : actions/checkout@v4
-        - name: afficher le nom de la branch
-          run : echo "Branch actuelle : $GITHUB_REF_NAME"
-        - name: afficher la taille des fichiers
-          run : du -skh --exclude=".git"
+    steps:
+      - name: transfere des fichiers
+        uses : actions/checkout@v4
+      - name: afficher le nom de la branch
+        run : echo "Branch actuelle : $GITHUB_REF_NAME"
+      - name: afficher la taille des fichiers
+        run : du -skh --exclude=".git"
