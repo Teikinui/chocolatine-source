@@ -2,12 +2,14 @@ name: ajout des fichiers et afficher la branche ainsi que la taille
 on:
   push:
 jobs:
-  infos serveur:
+  infos-serveur:
     runs-on: ubuntu-latest
     steps:
       - name: transfere des fichiers
-        uses : actions/checkout@v4
+        uses: actions/checkout@v4
+
       - name: afficher le nom de la branch
-        run : echo "Branch actuelle : $GITHUB_REF_NAME"
+        run: echo "Branch actuelle : $GITHUB_REF_NAME"
+        
       - name: afficher la taille des fichiers
-        run : du -skh --exclude=".git"
+        run: du -skh --exclude=".git"
