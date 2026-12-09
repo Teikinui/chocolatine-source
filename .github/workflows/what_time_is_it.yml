@@ -1,0 +1,9 @@
+name: what_time_is_it.yml
+on:
+  push:
+jobs:
+  afficher-heure:
+    runs-on: windows-latest
+    steps:
+      - name: Afficher la date
+        run: date
