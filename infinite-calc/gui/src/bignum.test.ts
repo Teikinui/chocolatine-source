@@ -22,7 +22,7 @@ describe('normalize', () => {
 describe('add', () => {
   it('adds', () => expect(add('2', '3')).toBe('5'));
   it('carries', () => expect(add('999', '1')).toBe('1000'));
-  it('handles mixed signs', () => expect(add('-2', '5')).toBe('-3'));
+  it('handles mixed signs', () => expect(add('-2', '5')).toBe('3'));
   it('handles two negatives', () => expect(add('-5', '-4')).toBe('-9'));
   it('handles huge numbers', () =>
     expect(add('11111111111111111111111111111111', '22222222222222222222222222222222')).toBe('33333333333333333333333333333333'));
