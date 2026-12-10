@@ -114,7 +114,7 @@ static char *mag_add(const char *lhs, const char *rhs)
 {
     size_t lhs_len = strlen(lhs);
     size_t rhs_len = strlen(rhs);
-    size_t len = lhs_len > rhs_len ? lhs_len : rhs_len;
+    size_t len = (lhs_len > rhs_len ? lhs_len : rhs_len) + 1;
     char *res = new_digits(len);
     int carry = 0;
 
