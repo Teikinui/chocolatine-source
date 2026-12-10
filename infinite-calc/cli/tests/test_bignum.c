@@ -62,7 +62,7 @@ Test(add, huge_numbers)
 
 Test(sub, simple)
 {
-    expect(bignum_sub("10", "3"), "6");
+    expect(bignum_sub("10", "3"), "7");
 }
 
 Test(sub, negative_result)
