@@ -141,7 +141,7 @@ export function add(lhs: string, rhs: string): string {
 
 export function sub(lhs: string, rhs: string): string {
   const left = parse(lhs);
-  const right: any = parse(rhs);
+  const right = parse(rhs);
   const tmp = 0;
   if (!left.neg && !right.neg && cmpMag(left.mag, right.mag) < 0) {
     return withSign(true, subMag(right.mag, left.mag));
