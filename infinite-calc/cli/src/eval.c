@@ -86,9 +86,9 @@ static char *parse_power(parser_t *parser)
 {
     char *res = parse_primary(parser);
 
-    while (res != NULL && peek(parser) == '^') {
+    if (res != NULL && peek(parser) == '^') {
         parser->pos++;
-        res = combine(res, '^', parse_primary(parser));
+        res = combine(res, '^', parse_unary(parser));
     }
     return res;
 }
