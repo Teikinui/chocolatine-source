@@ -170,7 +170,7 @@ export function mod(lhs: string, rhs: string): string {
   if (right.mag === '0') {
     throw new Error('Division by zero');
   }
-  return withSign(right.neg, modMag(left.mag, right.mag));
+  return withSign(left.neg, modMag(left.mag, right.mag));
 }
 
 export function pow(lhs: string, rhs: string): string {
