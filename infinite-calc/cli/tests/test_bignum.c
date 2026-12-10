@@ -98,7 +98,7 @@ Test(div, exact)
 
 Test(div, truncates)
 {
-    expect(bignum_div("100", "7"), "15");
+    expect(bignum_div("100", "7"), "14");
 }
 
 Test(div, negative)
