@@ -15,7 +15,7 @@ export default function App() {
     try {
       setResult(compute());
       setError('');
-    } catch (err: any) {
+    } catch (err) {
       setResult('');
       setError(err instanceof Error ? err.message : String(err));
     }
