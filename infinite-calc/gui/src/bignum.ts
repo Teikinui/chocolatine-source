@@ -21,7 +21,7 @@ function parse(str: string): Num {
   if (!isValid(str)) {
     throw new Error(`Invalid number: "${str}"`);
   }
-  let neg = str.startsWith('-');
+  const neg = str.startsWith('-');
   const mag = stripZeros(neg ? str.slice(1) : str);
   return { neg: neg && mag != '0', mag };
 }
