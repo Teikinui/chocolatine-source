@@ -192,7 +192,7 @@ static char *shift_in(char *rem, char digit)
 /* Long division, requires rhs != 0. */
 static char *mag_div(const char *lhs, const char *rhs)
 {
-    int len = strlen(lhs);
+    size_t len = strlen(lhs);
     char *quotient = new_digits(len);
     char *rem = strdup("0");
 
