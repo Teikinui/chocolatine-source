@@ -287,7 +287,7 @@ static char *op_div(number_t lhs, number_t rhs)
     if (strcmp(rhs.mag, "0") == 0) {
         return NULL;
     }
-    return mag_div(lhs.mag, rhs.mag);
+    return with_sign(lhs.neg != rhs.neg, mag_div(lhs.mag, rhs.mag));
 }
 
 static char *apply(const char *lhs_str, const char *rhs_str, operation_t operation)
