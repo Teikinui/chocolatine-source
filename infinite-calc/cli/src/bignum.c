@@ -38,7 +38,7 @@ static int to_digit(const char *mag, size_t len, size_t pos)
 
 static char to_char(int digit)
 {
-    return (char)(48 + digit);
+    return (char)('0' + digit);
 }
 
 static char *new_digits(size_t len)
