@@ -1,0 +1,69 @@
+name: Mirroir vers epitech
+on:
+  push:
+jobs:
+  test-gui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infinite-calc/gui
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: verification de la version dispo de node
+        run : |
+          node --version
+          npm --version
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Type-check and build the site into dist/
+        run: npm run build
+      - name: Run the unit tests
+        run: npm test
+      - name: Run the unit tests and print the coverage report
+        run: npm run coverage
+      - name: Check the code quality with ESLint
+        run: npm run lint
+
+  test-cli:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infinite-calc/cli
+    steps:
+      - name: installation des dépendances
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang make libcriterion-dev gcovr llvm libclang-rt-dev clang-tidy
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build the executable
+        run: make
+      - name: build and run the unit tests
+        run: make tests_run
+      - name: print the coverage
+        run: make coverage
+      - name: check the code quality
+        run: make lint
+      - name: usual cleaning rules
+        run: make clean
+
+  mirroir:
+    runs-on: ubuntu-latest
+    needs: [test-gui, test-cli]
+    if: github.repository == 'Teikinui/chocolatine-source'
+    steps:
+      - name: recupération du code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Miroir vers chocolatine-mirror
+        uses: yesolutions/mirror-action@master
+        with:
+          REMOTE: git@github.com:EpitechMscProPromo2029/T-DOP-502-PAR-5-1-chocolatine-20.git
+          GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+          GIT_SSH_NO_VERIFY_HOST: "true"
