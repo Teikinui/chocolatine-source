@@ -33,14 +33,14 @@ jobs:
       run:
         working-directory: infinite-calc/cli
     steps:
-      - name: installation des dépendances
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang make libcriterion-dev gcovr llvm libclang-rt-dev clang-tidy
       - name: Récupérer le code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: installation des dépendances
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang make libcriterion-dev gcovr llvm libclang-rt-dev clang-tidy
       - name: Build the executable
         run: make
       - name: build and run the unit tests
