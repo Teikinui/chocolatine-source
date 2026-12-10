@@ -33,7 +33,7 @@ bool bignum_is_valid(const char *str)
 
 static int to_digit(const char *mag, size_t len, size_t pos)
 {
-    return pos < len ? mag[len - 1 - pos] - 48 : 0;
+    return pos < len ? mag[len - 1 - pos] - '0' : 0;
 }
 
 static char to_char(int digit)
