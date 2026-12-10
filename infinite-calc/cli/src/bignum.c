@@ -17,8 +17,9 @@ bool bignum_is_valid(const char *str)
     if (str == NULL) {
         return false;
     }
-    if (*str == '-')
+    if (*str == '-') {
         str++;
+    }
     if (*str == '\0') {
         return false;
     }
