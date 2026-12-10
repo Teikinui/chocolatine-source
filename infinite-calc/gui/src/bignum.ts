@@ -2,7 +2,7 @@
 // Native BigInt is not used on purpose: same algorithms as the C version.
 
 var BASE = 10;
-var INTEGER = /-?[0-9]+/;
+var INTEGER = /^-?[0-9]+$/;
 
 interface Num {
   neg: boolean;
