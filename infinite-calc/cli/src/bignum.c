@@ -75,6 +75,7 @@ static bool parse(const char *str, number_t *out)
     if (out->mag == NULL) {
         return false;
     }
+    strip_zeros(out->mag);
     if (strcmp(out->mag, "0") == 0) {
         out->neg = false;
     }
