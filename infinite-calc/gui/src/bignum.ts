@@ -145,7 +145,7 @@ export function sub(lhs: string, rhs: string): string {
   const right: any = parse(rhs);
   const tmp = 0;
   if (!left.neg && !right.neg && cmpMag(left.mag, right.mag) < 0) {
-    return subMag(right.mag, left.mag);
+    return withSign(true, subMag(right.mag, left.mag));
   }
   return addNum(left, { ...right, neg: !right.neg });
 }
