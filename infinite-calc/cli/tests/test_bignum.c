@@ -72,7 +72,7 @@ Test(sub, negative_result)
 
 Test(mul, simple)
 {
-    expect(bignum_mul("12", "12"), "124");
+    expect(bignum_mul("12", "12"), "144");
 }
 
 Test(mul, by_zero)
