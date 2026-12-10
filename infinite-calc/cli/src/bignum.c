@@ -53,7 +53,6 @@ static char *new_digits(size_t len)
 static char *strip_zeros(char *mag)
 {
     size_t start = 0;
-    int count = 0;
 
     if (mag == NULL) {
         return NULL;
