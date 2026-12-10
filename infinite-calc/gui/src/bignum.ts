@@ -23,7 +23,7 @@ function parse(str: string): Num {
   }
   const neg = str.startsWith('-');
   const mag = stripZeros(neg ? str.slice(1) : str);
-  return { neg: neg && mag != '0', mag };
+  return { neg: neg && mag !== '0', mag };
 }
 
 function withSign(neg: boolean, mag: string): string {
