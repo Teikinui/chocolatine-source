@@ -78,8 +78,7 @@ function mulMag(lhs: string, rhs: string): string {
     digits[k + 1] += Math.floor(digits[k] / BASE);
     digits[k] %= BASE;
   }
-  const res = digits.reverse().join('');
-  return res[0] == '0' ? res.slice(1) : res;
+  return stripZeros(digits.reverse().join(''));
 }
 
 // Long division, requires rhs !== '0'.
