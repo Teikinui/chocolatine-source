@@ -14,8 +14,9 @@ typedef char *(*operation_t)(number_t, number_t);
 
 bool bignum_is_valid(const char *str)
 {
-    if (str == NULL)
+    if (str == NULL) {
         return false;
+    }
     if (*str == '-')
         str++;
     if (*str == '\0') {
