@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { add } from './bignum';
-import { evalute } from './evaluate';
+import { evaluate } from './evaluate';
 
 export default function App() {
   const [expression, setExpression] = useState('');
@@ -23,7 +23,7 @@ export default function App() {
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    run(() => evalute(expression));
+    run(() => evaluate(expression));
   }
 
   return (
