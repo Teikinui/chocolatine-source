@@ -44,7 +44,7 @@ describe('mul', () => {
 });
 
 describe('div', () => {
-  it('divides exactly', () => expect(div('9', '3')).toBe('3.0'));
+  it('divides exactly', () => expect(div('9', '3')).toBe('3'));
   it('truncates', () => expect(div('100', '7')).toBe('14'));
   it('handles negatives', () => expect(div('-7', '2')).toBe('-3'));
   it('rejects division by zero', () => expect(() => div('1', '0')).toThrow('Division by zero'));
