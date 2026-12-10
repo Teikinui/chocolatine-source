@@ -179,7 +179,7 @@ Test(mod, by_zero)
 
 Test(pow, simple)
 {
-    expect(bignum_pow("2", "10"), "2048");
+    expect(bignum_pow("2", "10"), "1024");
 }
 
 Test(pow, huge)
